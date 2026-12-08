@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEP — Autonomous Multi-Agent Hybrid RAG System</title>
+<style>
+  :root{
+    --primary:#0f4c81;
+    --accent:#2a9d8f;
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e2e8f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+  }
+  .container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+  header{background:linear-gradient(135deg,#0f4c81 0%,#1a6ca3 100%);color:#fff;padding:3rem 0}
+  header h1{font-size:2rem;font-weight:700;line-height:1.25;margin-bottom:.5rem}
+  header .subtitle{font-size:1.1rem;opacity:.95;max-width:800px;margin-bottom:1rem}
+  header .chip{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:.35rem .8rem;border-radius:20px;font-size:.85rem;margin-right:.5rem;margin-bottom:.5rem}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:50}
+  nav .container{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.5rem}
+  nav a{color:var(--text);text-decoration:none;font-weight:500}
+  nav a:hover{color:var(--primary)}
+  nav .logo{font-weight:800;font-size:1.15rem;color:var(--primary)}
+  nav .links a{margin-left:1.25rem;font-size:.9rem}
+  section{padding:4rem 0}
+  h2{font-size:1.6rem;margin-bottom:1rem;color:var(--primary)}
+  p.muted{color:var(--muted);font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);transition:transform .2s,box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .card h3{font-size:1.1rem;margin-bottom:.75rem;color:var(--primary)}
+  .card ul{list-style:disc inside;padding-left:0;color:var(--text);font-size:.95rem}
+  .card ul li{margin-bottom:.4rem}
+  .badge{display:inline-block;background:#eaf6f4;color:#11816f;border:1px solid #b7e4d8;padding:.2rem .6rem;border-radius:10px;font-size:.8rem;font-weight:600;margin-right:.4rem;margin-bottom:.4rem}
+  table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem}
+  th,td{border:1px solid var(--border);padding:.6rem .9rem;text-align:left}
+  th{background:#f1f5f9;color:var(--primary);font-weight:600}
+  .highlight{background:#fff3cd;border-left:4px solid #d9a700;padding:1rem;border-radius:8px;margin:1rem 0;font-size:.9rem}
+  .disclaimer{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-top:2rem;font-size:.9rem;color:var(--muted)}
+  .cta{display:inline-block;background:var(--primary);color:#fff;padding:.75rem 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}
+  .cta:hover{opacity:.9}
+  footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font-size:.9rem}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:1rem}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1.5rem 0}
+  .kpi .box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+  .kpi .val{font-size:1.5rem;font-weight:700;color:var(--primary)}
+  .kpi .lbl{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div>
+      <span class="chip">AI CEP</span>
+      <span class="chip">Autonomous Multi-Agent</span>
+      <span class="chip">Hybrid RAG</span>
+      <h1>Autonomous Multi-Agent Hybrid RAG<br>for Intelligent Document Analysis</h1>
+      <p class="subtitle">Complex Engineering Problem (CEP) — Artificial Intelligence &nbsp;|&nbsp; Temporal Conflict Detection &amp; Evidence Verification</p>
+      <a class="cta" href="#live-demo">Try the Live Demo</a>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <div class="logo">CEP RAG</div>
+    <div class="links">
+      <a href="#overview">Overview</a>
+      <a href="#objectives">Objectives</a>
+      <a href="#subsystems">Subsystems</a>
+      <a href="#experiments">Experiments</a>
+      <a href="#dataset">Evaluation</a>
+      <a href="#tech">Tech Stack</a>
+    </div>
+  </div>
+</nav>
+
+<section id="overview">
+  <div class="container">
+    <h2>Overview</h2>
+    <p>Traditional Retrieval-Augmented Generation (RAG) systems struggle with large document collections: inaccurate technical retrieval, missing numerical/tabular values, conflicting document versions, outdated information, undecomposable complex questions, fabricated citations, and high latency.</p>
+    <p>This project delivers an <strong>autonomous multi-agent hybrid RAG system</strong> that combines dense semantic retrieval, sparse BM25 retrieval, Reciprocal Rank Fusion, cross-encoder reranking, agentic reasoning, temporal conflict detection, and claim-level evidence verification — built with Python, LangGraph, Ollama, Sentence Transformers, BM25, FAISS, SQLite, Streamlit, and Plotly.</p>
+    <div class="highlight">
+      <strong>Scope note:</strong> Document-analysis research prototype. Do not make real-world clinical decisions or generate patient-specific medical advice.
+    </div>
+  </div>
+</section>
+
+<section id="objectives">
+  <div class="container">
+    <h2>Engineering Objectives</h2>
+    <div class="grid">
+      <div class="card"><h3>1</h3><p>Process heterogeneous PDF documents</p></div>
+      <div class="card"><h3>2</h3><p>Extract text, tables & metadata</p></div>
+      <div class="card"><h3>3</h3><p>Build a searchable knowledge base</p></div>
+      <div class="card"><h3>4</h3><p>Dense semantic retrieval</p></div>
+      <div class="card"><h3>5</h3><p>Sparse BM25 retrieval</p></div>
+      <div class="card"><h3>6</h3><p>RRF fusion</p></div>
+      <div class="card"><h3>7</h3><p>Cross-encoder reranking</p></div>
+      <div class="card"><h3>8</h3><p>Complex query decomposition</p></div>
+      <div class="card"><h3>9</h3><p>Dynamic retrieval tool selection</p></div>
+      <div class="card"><h3>10</h3><p>Evidence evaluation</p></div>
+      <div class="card"><h3>11</h3><p>Conflict detection</p></div>
+      <div class="card"><h3>12</h3><p>Temporal conflict resolution</p></div>
+      <div class="card"><h3>13</h3><p>Claim verification & citations</p></div>
+      <div class="card"><h3>14</h3><p>Abstention on insufficient evidence</p></div>
+      <div class="card"><h3>15</h3><p>Full execution traces</p></div>
+      <div class="card"><h3>16</h3><p>Experimental validation</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="subsystems">
+  <div class="container">
+    <h2>Architecture — Six Subsystems</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>A · Intelligent Document Processing</h3>
+        <ul>
+          <li>Multi-PDF upload & ingestion</li>
+          <li>Text, table & metadata extraction</li>
+          <li>Structure-aware chunking</li>
+          <li>Embedding generation & vector indexing</li>
+          <li>40–60 document support</li>
+          <li>Doc IDs, headings, effective/publication dates, authority</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>B · Hybrid Information Retrieval</h3>
+        <ul>
+          <li>Dense: Sentence Transformer + vector similarity</li>
+          <li>Sparse: BM25 keyword / numeric matching</li>
+          <li>Fusion: Reciprocal Rank Fusion</li>
+          <li>Metadata filtering + cross-encoder reranking</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>C · Autonomous Multi-Agent Architecture</h3>
+        <ul>
+          <li>LangGraph state-machine workflow</li>
+          <li>Planner · Retrieval Router · Evidence Grader · Synthesis</li>
+          <li>Conditional autonomous transitions</li>
+          <li>Max 3 reflection iterations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>D · Temporal Conflict Detection</h3>
+        <ul>
+          <li>Publication & effective dates</li>
+          <li>Document authority & applicability</li>
+          <li>Supersession relationships</li>
+          <li>No blind “newest wins”; abstains if unresolved</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>E · Evidence Verification</h3>
+        <ul>
+          <li>Claim-level citation: [Doc ID, Section, Date]</li>
+          <li>Existence, relevance, support & correctness checks</li>
+          <li>“Insufficient verified evidence.” fallback</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>F · Performance Monitoring</h3>
+        <ul>
+          <li>JSON execution traces per query</li>
+          <li>Classification, transitions, tool selection</li>
+          <li>Retrieved IDs, scores, reflections</li>
+          <li>Token consumption & latency</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiments">
+  <div class="container">
+    <h2>Engineering Experiments</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Exp 1 — Retrieval Comparison</h3>
+        <p>Dense vs BM25 vs Hybrid. Metrics: Recall@5, MRR, nDCG@5.</p>
+      </div>
+      <div class="card">
+        <h3>Exp 2 — Agentic Reasoning</h3>
+        <p>Single-pass RAG vs Hybrid RAG vs Full Agentic Hybrid RAG. Metrics: correctness, faithfulness, latency.</p>
+      </div>
+      <div class="card">
+        <h3>Exp 3 — Temporal Conflict</h3>
+        <p>8–10 synthetic conflict pairs; outdated-information detection & supersession recognition.</p>
+      </div>
+      <div class="card">
+        <h3>Exp 4 — Self-Reflection</h3>
+        <p>Incomplete/ambiguous evidence; query reformulation & bounded execution.</p>
+      </div>
+      <div class="card">
+        <h3>Exp 5 — Citation Verification</h3>
+        <p>Sufficient vs insufficient evidence; citation correctness & abstention accuracy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dataset">
+  <div class="container">
+    <h2>Evaluation Dataset (50 QA triplets)</h2>
+    <table>
+      <thead><tr><th>Question Type</th><th>Count</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Single-hop</td><td>15</td><td>Cardiac monitoring frequency; model AUC</td></tr>
+        <tr><td>Multi-hop</td><td>15</td><td>Consent + oversight requirements</td></tr>
+        <tr><td>Temporal conflict</td><td>10</td><td>Superseded protocol values</td></tr>
+        <tr><td>Unanswerable</td><td>10</td><td>Out-of-corpus → abstain</td></tr>
+      </tbody>
+    </table>
+    <div class="kpi">
+      <div class="box"><div class="val">Recall@5 ≥ 0.85</div><div class="lb">target</div></div>
+      <div class="box"><div class="val">Faithfulness ≥ 0.92</div><div class="lb">target</div></div>
+      <div class="box"><div class="val">Correctness +20%</div><div class="lb">vs naive baseline</div></div>
+      <div class="box"><div class="val">Abstention ≥ 90%</div><div class="lb">accuracy</div></div>
+      <div class="box"><div class="val">P95 < 4s</div><div class="lb">single-hop latency</div></div>
+      <div class="box"><div class="val">Max 3</div><div class="lb">reflections</div></div>
+    </div>
+    <p class="muted">Targets are experimental goals, not guaranteed results.</p>
+  </div>
+</section>
+
+<section id="tech" id="live-demo">
+  <div class="container">
+    <h2>Technology Stack</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Core</h3>
+        <p>Python 3 · LangGraph · LangChain Core · Pydantic</p>
+      </div>
+      <div class="card">
+        <h3>AI / Retrieval</h3>
+        <p>Ollama · Sentence Transformers · BM25Okapi · Cross-Encoder · FAISS / NumPy</p>
+      </div>
+      <div class="card">
+        <h3>Data / UI</h3>
+        <p>PyMuPDF · Pandas · SQLite · Streamlit · Plotly · ReportLab</p>
+      </div>
+    </div>
+    <div class="cta" style="margin-top:1.5rem;background:var(--accent)">
+      <a href="https://github.com/SyedaNoor738/AI_CLASS.git" style="color:#fff">View Source on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong>CEP — Autonomous Multi-Agent Hybrid RAG</strong>
+        <p class="muted" style="margin-top:.5rem">Undergraduate Artificial Intelligence Complex Engineering Problem</p>
+      </div>
+      <div>
+        <p class="muted">Document-analysis research prototype. Not for clinical decision-making.</p>
+      </div>
+      <div>
+        <p class="muted">Python · LangGraph · Ollama · Streamlit</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
