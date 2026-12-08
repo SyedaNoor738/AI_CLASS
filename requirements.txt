@@ -1,0 +1,25 @@
+# Complex Engineering Activity (CEP) - Autonomous Multi-Agent Hybrid RAG
+# Design and Development of an Autonomous Multi-Agent Hybrid RAG System for
+# Intelligent Document Analysis, Temporal Conflict Detection, and Evidence Verification
+
+langgraph>=0.2.0
+langchain-core>=0.3.0
+pydantic>=2.7.0
+rank_bm25>=0.4.2
+pymupdf>=1.24.0
+faiss-cpu>=1.7.4
+requests>=2.32.0
+
+# Optional components (auto-detected at runtime; safe offline fallbacks provided)
+sentence-transformers>=2.2.2
+cross-encoder>=4.0.0
+reportlab>=4.0.0
+
+# Web / UI / experiments
+streamlit>=1.35.0
+plotly>=5.18.0
+pandas>=2.2.0
+
+# Testing
+pytest>=7.4.0
+numpy>=1.26.0
